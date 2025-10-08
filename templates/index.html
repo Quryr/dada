@@ -1,0 +1,59 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gifts Battle</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">Gifts Battle</div>
+    <div class="user">
+      <div class="avatar">TB</div>
+      <div class="user-name">Тот са...</div>
+      <div class="stats">
+        <span class="stars">★ 34</span>
+        <span class="coins">🪙 0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="chips" id="chips">
+      {% for cat in categories %}
+      <button class="chip {% if loop.index0 == 0 %}active{% endif %}" data-id="{{ cat.id }}">{{ cat.title }}</button>
+      {% endfor %}
+    </div>
+
+    <h2 class="section-title">БЕСПЛАТНЫЕ КЕЙСЫ</h2>
+
+    <section class="grid" id="cases">
+      {% for c in cases %}
+      <article class="card">
+        <div class="thumb">
+          <img src="{{ url_for('static', filename='images/case.png') }}" alt="case">
+          <span class="badge">GIFTS BATTLE</span>
+        </div>
+        <div class="card-body">
+          <div class="subtitle">{{ c.title }}</div>
+          <div class="price">БЕСПЛАТНО</div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="nav-item">Конкурсы</a>
+    <a class="nav-item">Апгрейд</a>
+    <a class="nav-item active">Кейсы</a>
+    <a class="nav-item">Друзья</a>
+    <a class="nav-item">Профиль</a>
+  </nav>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
